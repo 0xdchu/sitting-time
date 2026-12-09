@@ -1,6 +1,8 @@
 {
  "commands": [
+  "export PATH=\"$HOME/.cargo/bin:$PATH\"; cargo test --manifest-path src-tauri/Cargo.toml",
+  "export PATH=\"$HOME/.cargo/bin:$PATH\"; cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
   "npm ci --no-audit --no-fund && npm run build"
  ],
- "timeout_minutes": 20
+ "timeout_minutes": 60
 }
