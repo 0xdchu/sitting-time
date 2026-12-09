@@ -76,10 +76,6 @@ impl DayRecord {
             hourly: vec![HourRecord::default(); 24],
         }
     }
-
-    pub fn tracked_seconds(&self) -> u64 {
-        self.sitting_seconds + self.standing_seconds + self.paused_seconds
-    }
 }
 
 /// One day of the weekly chart.
@@ -91,12 +87,6 @@ pub struct WeekDay {
     pub sitting_seconds: u64,
     pub standing_seconds: u64,
     pub paused_seconds: u64,
-}
-
-impl WeekDay {
-    pub fn tracked_seconds(&self) -> u64 {
-        self.sitting_seconds + self.standing_seconds + self.paused_seconds
-    }
 }
 
 /// Gaps longer than this between attributions are discarded (sleep): the
